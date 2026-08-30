@@ -1,0 +1,60 @@
+/* ============================================================
+   OP-XY — official TE layout SVG + interactive hotspot overlay
+   ============================================================ */
+:root {
+  --hot: #ffcf3f;     /* 1st key in a combo (amber) */
+  --hot-2: #57c7ff;   /* 2nd key (blue)             */
+  --hot-3: #7dff9b;   /* 3rd key (green)            */
+}
+
+.opxy-svg {
+  display: block;
+  width: 100%;
+  max-width: 1080px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 12px 34px rgba(0,0,0,.55));
+}
+
+/* Solid black-device look: the case + keycap fills are set at render time
+   (device.js). Here we colour the silkscreen — grey strokes, subtle fill
+   detail — so it reads like the real anodized OP-XY. !important overrides the
+   SVG's own inline styles. */
+.opxy-svg .s { stroke: #9a9aa2 !important; }
+.opxy-svg .f { fill: #c4c4cc !important; }
+
+/* ---------- hotspots ---------- */
+.hotspot {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  outline: none;
+  transition: fill .12s ease, stroke .12s ease;
+}
+.hotspot:hover { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.25); }
+.hotspot:focus-visible { stroke: rgba(255,255,255,.4); }
+/* zone hotspots (e.g. the whole keyboard) never grab hover, only glow when hot */
+.hotspot.zone { pointer-events: none; }
+.hotspot.zone:hover { fill: transparent; stroke: transparent; }
+
+/* highlight states — SVG glow via drop-shadow filter */
+.hotspot.hot, .hotspot.hot-2, .hotspot.hot-3 { animation: opxy-pop .3s ease; }
+.hotspot.hot {
+  fill: rgba(255,207,63,.16);
+  stroke: var(--hot); stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px var(--hot)) drop-shadow(0 0 10px rgba(255,207,63,.5));
+}
+.hotspot.hot-2 {
+  fill: rgba(87,199,255,.16);
+  stroke: var(--hot-2); stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px var(--hot-2)) drop-shadow(0 0 10px rgba(87,199,255,.5));
+}
+.hotspot.hot-3 {
+  fill: rgba(125,255,155,.16);
+  stroke: var(--hot-3); stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px var(--hot-3)) drop-shadow(0 0 10px rgba(125,255,155,.5));
+}
+@keyframes opxy-pop {
+  0% { opacity: .3; } 60% { opacity: 1; } 100% { opacity: 1; }
+}

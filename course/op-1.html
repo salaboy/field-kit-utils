@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OP-1 — layout</title>
+  <link rel="stylesheet" href="css/opxy.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .op1-svg { display: block; width: 100%; max-width: 940px; height: auto; margin: 0 auto;
+      filter: drop-shadow(0 12px 34px rgba(0,0,0,.55)); }
+    /* dark-on-light hover for the light OP-1 artwork */
+    .op1-svg .hotspot:hover { fill: rgba(0,0,0,.06); stroke: rgba(0,0,0,.3); }
+    .glossary { max-width: 980px; margin: 8px auto 60px; padding: 0 clamp(14px,4vw,40px); }
+    .gl-group { margin-top: 22px; }
+    .gl-group h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-dim); margin: 0 0 8px 2px; }
+    .gl-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gl-item { background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+      border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .gl-item:hover { border-color: #45454d; background: var(--panel-2); }
+    .gl-item.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">field&nbsp;kit</div>
+    <nav class="devices">
+      <a href="index.html"><span class="dot xy"></span>OP-XY</a>
+      <a href="op-1.html" class="on"><span class="dot one"></span>OP-1</a>
+    </nav>
+    <div class="tag">controls &amp; layout</div>
+    <div class="spacer"></div>
+    <div class="osrev">layout</div>
+  </header>
+
+  <section class="device-panel">
+    <div id="device"></div>
+    <div class="combo-bar">
+      <span class="key-pill">control</span>
+      <span id="combo-caption" class="empty">tap a control below, or a key on the device</span>
+      <button id="clear-hl" title="Clear">clear</button>
+    </div>
+  </section>
+
+  <div class="glossary" id="glossary"></div>
+
+  <script src="js/op1-svg.js"></script>
+  <script src="js/op1.js"></script>
+  <script>
+    OP1.render('#device');
+    const caption = document.getElementById('combo-caption');
+    const glossary = document.getElementById('glossary');
+    let active = null;
+
+    function select(id, el) {
+      if (active) active.classList.remove('active');
+      active = el || null; if (active) active.classList.add('active');
+      caption.textContent = OP1.highlight([id]);
+      caption.classList.remove('empty');
+      document.querySelector('.device-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // clickable glossary grouped by section
+    glossary.innerHTML = OP1.groups.map(g => `
+      <div class="gl-group">
+        <h2>${g.title}</h2>
+        <div class="gl-items">
+          ${g.ids.map(id => `<button class="gl-item" data-id="${id}">${OP1.byId[id].label}</button>`).join('')}
+        </div>
+      </div>`).join('');
+    glossary.querySelectorAll('.gl-item').forEach(b =>
+      b.addEventListener('click', () => select(b.dataset.id, b)));
+
+    // clicking a hotspot on the device also works
+    document.getElementById('device').addEventListener('click', e => {
+      const h = e.target.closest('[data-control]');
+      if (!h) return;
+      const id = h.getAttribute('data-control');
+      const el = glossary.querySelector(`[data-id="${id}"]`);
+      select(id, el);
+    });
+
+    document.getElementById('clear-hl').addEventListener('click', () => {
+      OP1.clear();
+      if (active) { active.classList.remove('active'); active = null; }
+      caption.textContent = 'tap a control below, or a key on the device';
+      caption.classList.add('empty');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OP-XY Key Combos</title>
+  <link rel="stylesheet" href="css/opxy.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <div class="brand">field&nbsp;kit</div>
+    <nav class="devices">
+      <a href="index.html" class="on"><span class="dot xy"></span>OP-XY</a>
+      <a href="op-1.html"><span class="dot one"></span>OP-1</a>
+    </nav>
+    <div class="tag">key combinations</div>
+    <div class="spacer"></div>
+    <div class="osrev">OS 1.1.21</div>
+  </header>
+
+  <!-- sticky device that shows the current combo -->
+  <section class="device-panel">
+    <div id="device"></div>
+    <div class="combo-bar">
+      <span class="key-pill">keys</span>
+      <span id="combo-caption" class="empty">pick an action below</span>
+      <button id="clear-hl" title="Clear">clear</button>
+    </div>
+  </section>
+
+  <!-- search + filters -->
+  <section class="controls">
+    <input id="search" type="search" autocomplete="off"
+           placeholder="Search what you want to do — e.g. “save”, “tempo”, “mute”, “sample”…">
+    <div id="cats" class="cats"></div>
+  </section>
+
+  <!-- results -->
+  <main>
+    <div id="results"></div>
+    <p class="foot">Transcribed from the SynthDawg OP-XY Cheat Sheet (OS 1.1.21). Click any row to see the keys light up on the device above.</p>
+  </main>
+
+  <script src="js/device-svg.js"></script>
+  <script src="js/device.js"></script>
+  <script src="js/combos.js"></script>
+  <script src="js/reference.js"></script>
+</body>
+</html>
